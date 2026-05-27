@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Fuxion Graphix</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: 'VTKSEmbroidery';
+      src: url('./VTKS embroidery.ttf') format('truetype');
+      font-display: swap;
+    }
+    :root {
+      --red: #8B0000;
+      --red-hover: #C0392B;
+      --black: #1A1A1A;
+      --white: #FFFFFF;
+      --font-stitch: 'Cinzel Decorative', 'VTKSEmbroidery', Georgia, serif;
+      --font-para: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background: #0a0a0a; color: #fff; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 70px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(139,0,0,0.2);
+    }
+    .nav-logo { font-family: var(--font-stitch); font-size: 1.5rem; color: #fff; letter-spacing: 0.05em; }
+    .nav-logo span { color: var(--red); }
+    .nav-actions { display: flex; gap: 1rem; align-items: center; }
+    .btn-visit {
+      padding: 9px 22px; border-radius: 8px;
+      background: transparent; border: 2px solid rgba(255,255,255,0.25);
+      color: #fff; font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.06em; cursor: pointer; transition: all 0.3s;
+      font-family: var(--font-body);
+    }
+    .btn-visit:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+    .btn-signin {
+      padding: 10px 26px; border-radius: 50px;
+      background: linear-gradient(135deg, #8B0000, #C0392B);
+      border: none; color: #fff; font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.3s;
+      font-family: var(--font-body);
+    }
+    .btn-signin:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,0,0,0.5); }
+
+    /* ── HERO BANNER ── */
+    .portfolio-hero {
+      padding: 140px 5% 80px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(139,0,0,0.18) 0%, transparent 65%);
+    }
+    .portfolio-hero .tag {
+      display: inline-block; background: rgba(139,0,0,0.15);
+      border: 1px solid rgba(139,0,0,0.35); color: rgba(255,255,255,0.7);
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; padding: 6px 18px; border-radius: 30px;
+      margin-bottom: 1.5rem;
+    }
+    .portfolio-hero h1 {
+      font-family: var(--font-stitch); font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: normal; line-height: 1.15; margin-bottom: 1.2rem;
+    }
+    .portfolio-hero h1 span { color: var(--red); }
+    .portfolio-hero p {
+      font-family: var(--font-para); font-size: clamp(1rem, 1.4vw, 1.2rem);
+      color: rgba(255,255,255,0.65); max-width: 600px; margin: 0 auto 2.5rem;
+      line-height: 1.9;
+    }
+    /* Hero CTA buttons */
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 34px; border-radius: 50px;
+      background: linear-gradient(135deg, #8B0000 0%, #C0392B 50%, #8B0000 100%);
+      background-size: 200% 200%; animation: gradShift 3s ease infinite;
+      border: none; color: #fff; font-size: 0.92rem; font-weight: 600;
+      letter-spacing: 0.08em; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(139,0,0,0.45);
+      transition: all 0.35s; font-family: var(--font-body);
+    }
+    .hero-btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(139,0,0,0.6); }
+    .hero-btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 34px; border-radius: 50px;
+      background: transparent;
+      border: 2px solid rgba(192,57,43,0.55);
+      color: #fff; font-size: 0.92rem; font-weight: 600;
+      letter-spacing: 0.08em; cursor: pointer;
+      transition: all 0.35s; font-family: var(--font-body);
+    }
+    .hero-btn-outline:hover { border-color: #C0392B; background: rgba(139,0,0,0.1); transform: translateY(-3px); }
+    @keyframes gradShift {
+      0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
+    }
+
+    /* ── FILTER TABS ── */
+    .filter-bar {
+      display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+      padding: 0 5% 60px; max-width: 1200px; margin: 0 auto;
+    }
+    .filter-btn {
+      padding: 8px 22px; border-radius: 30px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.65); font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+      transition: all 0.28s; font-family: var(--font-body);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--red); border-color: var(--red);
+      color: #fff; box-shadow: 0 4px 16px rgba(139,0,0,0.35);
+    }
+
+    /* ── PORTFOLIO GRID ── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.8rem;
+      max-width: 1200px; margin: 0 auto; padding: 0 5% 100px;
+    }
+    .port-card {
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: #111;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+    .port-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(139,0,0,0.25);
+      border-color: rgba(139,0,0,0.35);
+    }
+    .port-card-img {
+      position: relative; overflow: hidden; height: 240px;
+    }
+    .port-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .port-card:hover .port-card-img img { transform: scale(1.07); }
+    .port-card-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(10,10,10,0.65) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .port-card-cat {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(139,0,0,0.88); backdrop-filter: blur(6px);
+      color: #fff; font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 4px 11px; border-radius: 20px;
+    }
+    .port-card-body { padding: 1.25rem 1.4rem 1.5rem; }
+    .port-card-body h3 {
+      font-family: var(--font-stitch); font-size: 1.05rem; font-weight: normal;
+      color: #fff; margin-bottom: 0.5rem; line-height: 1.3;
+    }
+    .port-card-body p {
+      font-family: var(--font-para); font-size: 0.95rem;
+      color: rgba(255,255,255,0.55); line-height: 1.7;
+    }
+
+    /* ── BOTTOM CTA ── */
+    .bottom-cta {
+      text-align: center;
+      padding: 80px 5% 100px;
+      background: radial-gradient(ellipse at 50% 100%, rgba(139,0,0,0.15) 0%, transparent 60%);
+    }
+    .bottom-cta h2 {
+      font-family: var(--font-stitch); font-size: clamp(1.6rem, 3vw, 2.6rem);
+      font-weight: normal; margin-bottom: 1rem;
+    }
+    .bottom-cta h2 span { color: var(--red); }
+    .bottom-cta p {
+      font-family: var(--font-para); font-size: 1.1rem;
+      color: rgba(255,255,255,0.62); max-width: 520px; margin: 0 auto 2rem; line-height: 1.85;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #070707; border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center; padding: 28px 5%;
+      font-size: 0.82rem; color: rgba(255,255,255,0.3);
+    }
+    footer span { color: var(--red); }
+
+    /* ── SIGN-IN MODAL ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.75); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #111; border: 1px solid rgba(139,0,0,0.3);
+      border-radius: 20px; padding: 2.5rem; width: 90%; max-width: 420px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 18px;
+      background: none; border: none; color: rgba(255,255,255,0.5);
+      font-size: 1.4rem; cursor: pointer;
+    }
+    .modal-close:hover { color: #fff; }
+    .modal-box h2 { font-family: var(--font-stitch); font-size: 1.4rem; margin-bottom: 0.4rem; font-weight: normal; }
+    .modal-box p { font-family: var(--font-para); font-size: 1rem; color: rgba(255,255,255,0.55); margin-bottom: 1.8rem; }
+    .modal-input {
+      width: 100%; padding: 12px 16px; margin-bottom: 1rem;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; color: #fff; font-family: var(--font-body); font-size: 0.9rem;
+      outline: none; transition: border-color 0.3s;
+    }
+    .modal-input:focus { border-color: var(--red); }
+    .modal-input::placeholder { color: rgba(255,255,255,0.3); }
+    .modal-submit {
+      width: 100%; padding: 13px; border-radius: 10px;
+      background: linear-gradient(135deg, #8B0000, #C0392B);
+      border: none; color: #fff; font-size: 0.95rem; font-weight: 600;
+      letter-spacing: 0.06em; cursor: pointer; font-family: var(--font-body);
+      transition: opacity 0.3s;
+    }
+    .modal-submit:hover { opacity: 0.88; }
+
+    /* ── REVEAL ANIM ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+  
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(14px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      animation: lbFadeIn 0.25s ease;
+    }
+    #lightbox.open { display: flex; }
+    @keyframes lbFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    #lightbox-img-wrap {
+      position: relative;
+      max-width: min(90vw, 1100px);
+      max-height: 90vh;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 0 1px rgba(139,0,0,0.3);
+      animation: lbZoomIn 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    @keyframes lbZoomIn {
+      from { transform: scale(0.88); opacity: 0; }
+      to   { transform: scale(1);    opacity: 1; }
+    }
+    #lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: 88vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    #lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(139,0,0,0.85);
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+      z-index: 2;
+    }
+    #lightbox-close:hover {
+      background: #C0392B;
+      transform: scale(1.12) rotate(90deg);
+    }
+    #lightbox-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 18px;
+      background: linear-gradient(0deg, rgba(0,0,0,0.75) 0%, transparent 100%);
+      font-family: var(--font-stitch);
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+    /* Hover zoom icon on card images */
+    .port-card-img::after {
+      content: "⤢";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      color: rgba(255,255,255,0);
+      background: rgba(139,0,0,0);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+    .port-card:hover .port-card-img::after {
+      color: rgba(255,255,255,0.9);
+      background: rgba(139,0,0,0.18);
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <a href="index.html" class="nav-logo">Fuxion<span>Graphix</span></a>
+  <div class="nav-actions">
+    <button class="btn-signin" onclick="document.getElementById('signin-modal').classList.add('open')">Sign In</button>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="portfolio-hero">
+  <div class="tag">✦ Our Portfolio</div>
+  <h1>Work We're <span>Proud</span> Of</h1>
+  <p>From embroidery digitizing to vector art, web design and custom branded products — every project tells a story. Here's a look at what we've built for our clients.</p>
+
+</section>
+
+<!-- ── FILTER TABS ── -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterCards('all', this)">All Work</button>
+  <button class="filter-btn" onclick="filterCards('embroidery', this)">Embroidery</button>
+  <button class="filter-btn" onclick="filterCards('vector', this)">Vector Art</button>
+  <button class="filter-btn" onclick="filterCards('web', this)">Web Design</button>
+  <button class="filter-btn" onclick="filterCards('custom', this)">Custom Products</button>
+</div>
+
+<!-- ── PORTFOLIO GRID ── -->
+<div class="portfolio-grid" id="portfolio-grid">
+
+  <!-- Embroidery work -->
+  <div class="port-card reveal" data-cat="embroidery">
+    <div class="port-card-img">
+      <img src="./assets/clean/embroidery-work-1.png" alt="Embroidery Digitizing">
+      <div class="port-card-img-overlay"></div>
+      <span class="port-card-cat">Embroidery</span>
+    </div>
+    <div class="port-card-body">
+      <h3>Eagle Scout Patch Digitizing</h3>
+      <p>Precision stitch file for a multi-color emblem — DST, PES, JEF delivered within 12 hours.</p>
+    </div>
+  </div>
+
+  <div class="port-card reveal" data-cat="embroidery">
+    <div class="port-card-img">
+      <img src="./assets/clean/embroidery-work-2.png" alt="Cap Embroidery">
+      <div class="port-card-img-overlay"></div>
+      <span class="port-card-cat">Embroidery</span>
+    </div>
+    <div class="port-card-body">
+      <h3>Sports Team Cap Digitizing</h3>
+      <p>3D puff embroidery for a team cap — optimized for curved surfaces and cap crown placement.</p>
+    </div>
+  </div>
+
+  <div class="port-card reveal" data-cat="embroidery">
+    <div class="port-card-img">
+      <img src="./assets/clean/embroidery-detail.jpeg" alt="Embroidery Detail">
+      <div class="port-card-img-overlay"></div>
+      <span class="port-card-cat">Embroidery</span>
+    </div>
+    <div class="port-card-body">
+      <h3>Left Chest Logo Stitch File</h3>
+      <p>Small-scale detail work with satin stitches and micro lettering — perfect first-time sew-out.</p>
+    </div>
+  </div>
+
+  <!-- Vector Art -->
+  <div class="port-card reveal" data-cat="vector">
+    <div class="port-card-img">
+      <img src="./assets/clean/digitizing-guide.jpeg" alt="Vector Art">
+      <div class="port-card-img-overlay"></div>
+      <span class="port-card-cat">Vector Art</span>
+    </div>
+    <div class="port-card-body">
+      <h3>Brand Logo Vector Rebuild</h3>
+      <p>Pixel image redrawn to fully scalable SVG/AI — print-ready from business card to billboard.</p>
+    </div>
+  </div>
+
+  <div class="port-card reveal" data-cat="vector">
+    <div class="port-card-img">
+      <img src="./assets/clean/embroidery-work-1.png" alt="Vector Illustration">
+      <div class="port-card-img-overlay"></div>
+      <span class="port-card-cat">Vector Art</span>
+    </div>
+    <div class="port-card-body">
+      <h3>Custom Vector Illustration</h3>
+      <p>Hand-crafted mascot illustration converted to clean paths — ready for print, web, and embroidery.</p>
+    </div>
+  </div>
+
+  <!-- Web Design -->
+  <div class="port-card reveal" data-cat="web">
+    <div class="port-card-img">
+      <img src="./assets/clean/search-bg.jpeg" alt="Web Design">
+      <div class="port-card-img-overlay"></div>
+      <span class="port-card-cat">Web Design</span>
+    </div>
+    <div class="port-card-body">
+      <h3>E-commerce Store Design</h3>
+      <p>Full responsive e-commerce build — product pages, checkout flow, and mobile-optimized layouts.</p>
+    </div>
+  </div>
+
+  <div class="port-card reveal" data-cat="web">
+    <div class="port-card-img">
+      <img src="./assets/clean/home-hero.png" alt="Landing Page">
+      <div class="port-card-img-overlay"></div>
+      <span class="port-card-cat">Web Design</span>
+    </div>
+    <div class="port-card-body">
+      <h3>Brand Landing Page</h3>
+      <p>High-converting one-page site with animations, video hero, and lead-capture forms.</p>
+    </div>
+  </div>
+
+  <!-- Custom Products -->
+  <div class="port-card reveal" data-cat="custom">
+    <div class="port-card-img">
+      <img src="./assets/clean/embroidery-work-2.png" alt="Custom Sportswear">
+      <div class="port-card-img-overlay"></div>
+      <span class="port-card-cat">Custom Products</span>
+    </div>
+    <div class="port-card-body">
+      <h3>Team Jersey Full Pack</h3>
+      <p>Complete uniform branding — front, back, sleeve, and cap digitizing delivered in all formats.</p>
+    </div>
+  </div>
+
+  <div class="port-card reveal" data-cat="custom">
+    <div class="port-card-img">
+      <img src="./assets/clean/digitizing-guide.jpeg" alt="Custom Patches">
+      <div class="port-card-img-overlay"></div>
+      <span class="port-card-cat">Custom Products</span>
+    </div>
+    <div class="port-card-body">
+      <h3>Custom Woven Patch Design</h3>
+      <p>Intricate multi-color patch layout with merrowed border — production files included.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── BOTTOM CTA ── -->
+<div class="bottom-cta">
+  <h2>Ready to Start Your <span>Project?</span></h2>
+  <p>Let's turn your ideas into something extraordinary. Get in touch and we'll deliver within 24 hours.</p>
+  <div class="hero-btns">
+    <button class="hero-btn-primary" onclick="document.getElementById('signin-modal').classList.add('open')">Sign In &amp; Get Started</button>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>&copy; 2025 <span>Fuxion Graphix</span>. All rights reserved. | <a href="index.html" style="color:rgba(255,255,255,0.4);text-decoration:none;" onmouseover="this.style.color='#C0392B'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Back to Home</a></p>
+</footer>
+
+<!-- ── SIGN-IN MODAL ── -->
+<div class="modal-overlay" id="signin-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="document.getElementById('signin-modal').classList.remove('open')">✕</button>
+    <h2>Sign <span style="color:var(--red)">In</span></h2>
+    <p>Welcome back — log in to your Fuxion Graphix account.</p>
+    <input type="email" class="modal-input" placeholder="Email address">
+    <input type="password" class="modal-input" placeholder="Password">
+    <button class="modal-submit" id="signin-submit-btn">Sign In</button>
+    <p style="margin-top:1rem;font-size:0.85rem;color:rgba(255,255,255,0.35);text-align:center;">
+      Don't have an account? <a href="#" style="color:var(--red);font-weight:600;" onclick="showRegisterForm();return false;">Create a free account →</a>
+    </p>
+  </div>
+  <!-- Register section (hidden by default) -->
+  <div class="modal-box" id="register-box" style="display:none;">
+    <button class="modal-close" onclick="document.getElementById('signin-modal').classList.remove('open');showSigninForm()">✕</button>
+    <h2>Create <span style="color:var(--red)">Account</span></h2>
+    <p>Join Fuxion Graphix — free to get started.</p>
+    <input type="text"     class="modal-input" placeholder="Full name">
+    <input type="email"    class="modal-input" placeholder="Email address">
+    <input type="password" class="modal-input" placeholder="Password">
+    <button class="modal-submit" id="register-submit-btn">Create Account &amp; Continue</button>
+    <p style="margin-top:1rem;font-size:0.85rem;color:rgba(255,255,255,0.35);text-align:center;">
+      Already have an account? <a href="#" style="color:var(--red);font-weight:600;" onclick="showSigninForm();return false;">Sign in →</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  // Filter cards
+  function filterCards(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.port-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  // Sign-in redirect to index.html
+  document.getElementById('signin-submit-btn').addEventListener('click', function() {
+    var email = document.querySelector('#signin-modal .modal-box:not(#register-box) .modal-input[type="email"]');
+    if (email && email.value.trim()) {
+      window.location.href = 'index.html';
+    } else {
+      email.style.borderColor = 'var(--red)';
+      email.placeholder = 'Please enter your email';
+    }
+  });
+
+  // Register redirect to index.html
+  document.getElementById('register-submit-btn').addEventListener('click', function() {
+    var name = document.querySelector('#register-box .modal-input[type="text"]');
+    if (name && name.value.trim()) {
+      window.location.href = 'index.html';
+    } else {
+      name.style.borderColor = 'var(--red)';
+    }
+  });
+
+  function showRegisterForm() {
+    document.querySelector('#signin-modal .modal-box:not(#register-box)').style.display = 'none';
+    document.getElementById('register-box').style.display = 'block';
+  }
+
+  function showSigninForm() {
+    document.getElementById('register-box').style.display = 'none';
+    document.querySelector('#signin-modal .modal-box:not(#register-box)').style.display = 'block';
+  }
+
+  // ── LIGHTBOX ──
+  function openLightbox(src, caption) {
+    var lb  = document.getElementById('lightbox');
+    var img = document.getElementById('lightbox-img');
+    var cap = document.getElementById('lightbox-caption');
+    img.src = src;
+    img.alt = caption;
+    cap.textContent = caption;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightboxBtn() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeLightbox(e) {
+    if (e.target === document.getElementById('lightbox')) closeLightboxBtn();
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightboxBtn();
+  });
+  document.querySelectorAll('.port-card').forEach(function(card) {
+    card.style.cursor = 'zoom-in';
+    card.addEventListener('click', function() {
+      var img   = card.querySelector('.port-card-img img');
+      var title = card.querySelector('.port-card-body h3');
+      if (img) openLightbox(img.src, title ? title.textContent : '');
+    });
+  });
+
+</script>
+
+<!-- ── LIGHTBOX ── -->
+<div id="lightbox" onclick="closeLightbox(event)">
+  <div id="lightbox-img-wrap">
+    <button id="lightbox-close" onclick="closeLightboxBtn()">✕</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-caption"></div>
+  </div>
+</div>
+
+</body>
+</html>
